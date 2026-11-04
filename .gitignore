@@ -4,3 +4,6 @@ node_modules/
 # Windows / OneDrive
 desktop.ini
 Thumbs.db
+
+# Variables de entorno (no subir credenciales)
+.env

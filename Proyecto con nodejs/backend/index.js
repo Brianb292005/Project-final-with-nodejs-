@@ -6,12 +6,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Cambia estos datos según tu configuración de MySQL
+// Los datos de conexión se leen del archivo .env (ver .env.example)
 const db = mysql.createConnection({
-  host: 'localhost',
-  user: 'root',
-  password: 'Brian1229@',
-  database: 'inventario_db'
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME || 'inventario_db'
 });
 
 db.connect(err => {
@@ -62,7 +62,7 @@ app.delete('/api/articulos/:id', (req, res) => {
   });
 });
 
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log('API corriendo en puerto', PORT);
 });
